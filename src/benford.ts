@@ -29,6 +29,10 @@ export function countDigits(numbers: number[]): number[] {
   return counts
 }
 
+export function benfordPercent(digit: number): number {
+  return Math.log10(1 + 1 / digit) * 100
+}
+
 export function percentages(counts: number[]): number[] {
   let total = 0
   for (let i = 0; i < counts.length; i++) {

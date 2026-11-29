@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { parseCsv, getNumbers } from './csv'
 import type { Csv } from './csv'
+import { countDigits, percentages, benfordPercent } from './benford'
 
 function App() {
   const [csv, setCsv] = useState<Csv | null>(null)
@@ -21,14 +22,35 @@ function App() {
   }
 
   const numbers = getNumbers(csv.rows, 3)
+  const counts = countDigits(numbers)
+  const percent = percentages(counts)
+
+  const tableRows = []
+  for (let i = 0; i < 9; i++) {
+    tableRows.push(
+      <tr key={i}>
+        <td>{i + 1}</td>
+        <td>{counts[i]}</td>
+        <td>{percent[i].toFixed(1)}</td>
+        <td>{benfordPercent(i + 1).toFixed(1)}</td>
+      </tr>
+    )
+  }
 
   return (
     <main>
       <h1>Benfordův zákon</h1>
-      <p>Sloupce: {csv.header.join(', ')}</p>
-      <p>Radky: {csv.rows.length}</p>
-      <p>Pocet cisel ve sloupci emissions_total: {numbers.length}</p>
-      <p>Prvních 5 cisel: {numbers.slice(0, 5).join(', ')}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Číslice</th>
+            <th>Počet</th>
+            <th>Naměřeno %</th>
+            <th>Benford %</th>
+          </tr>
+        </thead>
+        <tbody>{tableRows}</tbody>
+      </table>
     </main>
   )
 }
