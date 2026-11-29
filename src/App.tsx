@@ -46,6 +46,16 @@ function App() {
   return (
     <main>
       <h1>Benfordův zákon</h1>
+      <input
+        type="file"
+        accept=".csv"
+        onChange={(e) => {
+          const file = e.target.files?.[0]
+          if (file) {
+            file.text().then((text) => setCsv(parseCsv(text)))
+          }
+        }}
+      />
       <Graph measured={percent} benford={benford} />
       <table>
         <thead>
