@@ -35,3 +35,8 @@ th {
 .recharts-wrapper {
   margin: 0 auto;
 }
+
+input[type='file'] {
+  display: block;
+  margin: 0 auto 20px;
+}
