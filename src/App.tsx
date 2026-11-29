@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { parseCsv, getNumbers } from './csv'
 import type { Csv } from './csv'
 import { countDigits, percentages, benfordPercent } from './benford'
+import Graph from './Graph'
 
 function App() {
   const [csv, setCsv] = useState<Csv | null>(null)
@@ -25,6 +26,11 @@ function App() {
   const counts = countDigits(numbers)
   const percent = percentages(counts)
 
+  const benford = []
+  for (let i = 0; i < 9; i++) {
+    benford.push(benfordPercent(i + 1))
+  }
+
   const tableRows = []
   for (let i = 0; i < 9; i++) {
     tableRows.push(
@@ -32,7 +38,7 @@ function App() {
         <td>{i + 1}</td>
         <td>{counts[i]}</td>
         <td>{percent[i].toFixed(1)}</td>
-        <td>{benfordPercent(i + 1).toFixed(1)}</td>
+        <td>{benford[i].toFixed(1)}</td>
       </tr>
     )
   }
@@ -40,6 +46,7 @@ function App() {
   return (
     <main>
       <h1>Benfordův zákon</h1>
+      <Graph measured={percent} benford={benford} />
       <table>
         <thead>
           <tr>

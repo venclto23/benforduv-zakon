@@ -31,3 +31,7 @@ td {
 th {
   background: gainsboro;
 }
+
+.recharts-wrapper {
+  margin: 0 auto;
+}
