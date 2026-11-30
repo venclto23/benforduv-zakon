@@ -33,6 +33,11 @@ function App() {
   const counts = countDigits(numbers)
   const percent = percentages(counts)
 
+  let message = ''
+  if (numbers.length === 0) {
+    message = 'Ve vybraném sloupci nejsou žádná čísla. Vyberte jiný sloupec.'
+  }
+
   const benford = []
   for (let i = 0; i < 9; i++) {
     benford.push(benfordPercent(i + 1))
@@ -78,6 +83,7 @@ function App() {
       >
         {columnOptions}
       </select>
+      {message !== '' && <p className="message">{message}</p>}
       <Graph measured={percent} benford={benford} />
       <table>
         <thead>
