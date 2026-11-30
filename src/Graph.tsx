@@ -23,8 +23,8 @@ function Graph(props: GraphProps) {
       <YAxis unit=" %" />
       <Tooltip />
       <Legend />
-      <Bar dataKey="measured" name="Naměřeno" fill="#4a7bd0" />
-      <Bar dataKey="benford" name="Benford" fill="#d33" />
+      <Bar dataKey="measured" name="Naměřeno" fill="seagreen" />
+      <Bar dataKey="benford" name="Benford" fill="orange" />
     </BarChart>
   )
 }

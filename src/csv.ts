@@ -27,7 +27,7 @@ export function getNumbers(rows: string[][], column: number): number[] {
 
   for (let i = 0; i < rows.length; i++) {
     const n = Number(rows[i][column])
-    if (!isNaN(n) && rows[i][1] !== '') {
+    if (!isNaN(n)) {
       numbers.push(n)
     }
   }

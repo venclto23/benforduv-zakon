@@ -6,11 +6,18 @@ import Graph from './Graph'
 
 function App() {
   const [csv, setCsv] = useState<Csv | null>(null)
+  const [column, setColumn] = useState(0)
+
+  function loadCsv(text: string) {
+    const newCsv = parseCsv(text)
+    setCsv(newCsv)
+    setColumn(newCsv.header.length - 1)
+  }
 
   useEffect(() => {
     fetch('data/co2-emise.csv')
       .then((res) => res.text())
-      .then((text) => setCsv(parseCsv(text)))
+      .then((text) => loadCsv(text))
   }, [])
 
   if (csv === null) {
@@ -22,13 +29,22 @@ function App() {
     )
   }
 
-  const numbers = getNumbers(csv.rows, 3)
+  const numbers = getNumbers(csv.rows, column)
   const counts = countDigits(numbers)
   const percent = percentages(counts)
 
   const benford = []
   for (let i = 0; i < 9; i++) {
     benford.push(benfordPercent(i + 1))
+  }
+
+  const columnOptions = []
+  for (let i = 0; i < csv.header.length; i++) {
+    columnOptions.push(
+      <option key={i} value={i}>
+        {csv.header[i]}
+      </option>
+    )
   }
 
   const tableRows = []
@@ -52,10 +68,16 @@ function App() {
         onChange={(e) => {
           const file = e.target.files?.[0]
           if (file) {
-            file.text().then((text) => setCsv(parseCsv(text)))
+            file.text().then((text) => loadCsv(text))
           }
         }}
       />
+      <select
+        value={column}
+        onChange={(e) => setColumn(Number(e.target.value))}
+      >
+        {columnOptions}
+      </select>
       <Graph measured={percent} benford={benford} />
       <table>
         <thead>

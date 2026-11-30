@@ -40,3 +40,9 @@ input[type='file'] {
   display: block;
   margin: 0 auto 20px;
 }
+
+select {
+  display: block;
+  margin: 0 auto 20px;
+  padding: 4px 8px;
+}
